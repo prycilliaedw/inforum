@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Informasi Program Studi Informatika Universitas Bengkulu.">
+    <title>Informasi | INFORUM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/inforum.css">
+</head>
+<body class="public-site">
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-brand" href="/" aria-label="INFORUM beranda">
+                <img class="brand-logo" src="/images/inforum-logo.png" alt="">
+                <span class="brand-name">INFORUM</span>
+                <span class="brand-caption">Program Studi Informatika, Universitas Bengkulu</span>
+            </a>
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="/">Beranda</a>
+                <a href="/tentang.html">Tentang</a>
+                <a href="/akademik.html">Akademik</a>
+                <a href="/informasi.html" aria-current="page">Informasi</a>
+                <a class="site-nav-portal" href="/login">Portal akademik</a>
+            </nav>
+            <details class="site-mobile-nav">
+                <summary class="site-mobile-toggle" aria-label="Buka menu">
+                    <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="visually-hidden">Menu</span>
+                </summary>
+                <button class="site-mobile-backdrop" type="button" aria-label="Tutup menu" onclick="this.closest('details').open = false"></button>
+                <div class="site-mobile-panel">
+                    <div class="site-mobile-heading">
+                        <span>Pilih halaman</span>
+                        <button class="site-mobile-close" type="button" onclick="this.closest('details').open = false">Tutup</button>
+                    </div>
+                    <nav class="site-mobile-links" aria-label="Navigasi utama">
+                    <a href="/">Beranda</a>
+                    <a href="/tentang.html">Tentang</a>
+                    <a href="/akademik.html">Akademik</a>
+                    <a href="/informasi.html" aria-current="page">Informasi</a>
+                    <a href="/login">Portal akademik</a>
+                    </nav>
+                </div>
+            </details>
+        </div>
+    </header>
+    <div class="subpage-hero" aria-hidden="true"></div>
+    <main class="standalone-main">
+        <h1>Informasi program studi</h1>
+        <p class="standalone-lead">Jelajahi informasi resmi Program Studi Informatika Universitas Bengkulu.</p>
+        <div class="standalone-copy">
+            <p>Informasi yang diterbitkan oleh pengelola ditampilkan di beranda. Pilih judul yang ingin dibaca untuk membuka isi halamannya.</p>
+            <p>Setiap informasi memiliki tautan tersendiri agar kabar program studi mudah ditelusuri dan dibagikan.</p>
+        </div>
+        <a class="standalone-next" href="/#informasi">Lihat daftar informasi</a>
+    </main>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <a class="site-brand" href="/">
+                    <img class="brand-logo" src="/images/inforum-logo.png" alt="">
+                    <span class="brand-name">INFORUM</span>
+                    <span class="brand-caption">Program Studi Informatika, Universitas Bengkulu</span>
+                </a>
+                <p>&copy; 2026 Program Studi Informatika, Universitas Bengkulu</p>
+            </div>
+            <nav class="footer-navigation" aria-label="Navigasi footer">
+                <h2 class="footer-column-title">Navigasi</h2>
+                <a href="/">Beranda</a><a href="/tentang.html">Tentang</a><a href="/akademik.html">Akademik</a><a href="/informasi.html">Informasi</a><a href="/login">Portal akademik</a>
+            </nav>
+            <section class="footer-contact" aria-labelledby="footer-contact-title">
+                <h2 class="footer-column-title" id="footer-contact-title">Kontak</h2>
+                <dl class="footer-contact-list">
+                    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/informatikaunib/">@informatikaunib</a></dd></div>
+                    <div><dt>Email</dt><dd><a href="mailto:informatika@unib.ac.id">informatika@unib.ac.id</a></dd></div>
+                    <div><dt>Telepon</dt><dd><a href="tel:+6281234567890">+62 812-3456-7890</a></dd></div>
+                    <div><dt>Lokasi</dt><dd>Jl. W. R. Supratman, Kandang Limun, Kec. Muara Bangka Hulu, Kota Bengkulu, Bengkulu 38119</dd></div>
+                </dl>
+            </section>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.site-mobile-nav[open]').forEach((menu) => {
+                    menu.open = false;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
