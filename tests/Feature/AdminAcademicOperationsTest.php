@@ -18,7 +18,7 @@ class AdminAcademicOperationsTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.academic-operations.index'))
             ->assertOk()
-            ->assertSee('Penawaran mata kuliah');
+            ->assertSee('Mata kuliah per semester');
 
         $this->post(route('admin.academic-operations.course-offerings.store'), [
             'course_id' => $academic['course_id'],

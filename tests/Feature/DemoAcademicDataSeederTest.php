@@ -11,14 +11,14 @@ use Tests\TestCase;
 
 class DemoAcademicDataSeederTest extends TestCase
 {
-    public function test_demo_seeder_is_idempotent_and_preserves_existing_super_admin(): void
+    public function test_demo_seeder_normalizes_legacy_accounts_and_is_idempotent(): void
     {
         $role = Role::create([
             'name' => 'super_admin',
             'label' => 'Super Admin',
             'description' => 'Preserved role metadata.',
         ]);
-        $superAdmin = User::create([
+        $legacySuperAdmin = User::create([
             'role_id' => $role->id,
             'name' => 'Existing Super Administrator',
             'username' => 'superadmin',
@@ -34,8 +34,7 @@ class DemoAcademicDataSeederTest extends TestCase
         ] as $name => $label) {
             Role::create(['name' => $name, 'label' => $label]);
         }
-        $existingPasswordHash = $superAdmin->password;
-        $existingProfile = $superAdmin->only(['name', 'email', 'role_id', 'is_active', 'must_change_password']);
+        $legacySuperAdminId = $legacySuperAdmin->id;
         $seeder = app(DemoAcademicDataSeeder::class);
 
         $seeder->run();
@@ -44,29 +43,28 @@ class DemoAcademicDataSeederTest extends TestCase
         $countsAfterSecondRun = $this->demoTableCounts();
 
         $this->assertSame($countsAfterFirstRun, $countsAfterSecondRun);
-        $this->assertSame($existingProfile, $superAdmin->refresh()->only([
-            'name',
-            'email',
-            'role_id',
-            'is_active',
-            'must_change_password',
-        ]));
-        $this->assertSame($existingPasswordHash, $superAdmin->refresh()->password);
+        $superAdmin = User::query()->findOrFail($legacySuperAdminId);
+        $this->assertSame('STF-0001', $superAdmin->username);
+        $this->assertSame('Fajar Nugraha Pratama', $superAdmin->name);
+        $this->assertSame('fajar.pratama@example.test', $superAdmin->email);
+        $this->assertTrue($superAdmin->must_change_password);
+        $this->assertTrue($superAdmin->is_active);
+        $this->assertTrue(Hash::check('14021985', $superAdmin->password));
         $this->assertSame(7, User::query()->count());
 
         foreach ([
-            'adminprodi' => 'admin',
-            'dosen.kaprodi' => 'lecturer',
-            'dosen.lab' => 'lecturer',
-            'mahasiswa.komti' => 'student',
-            'mahasiswa.asdos' => 'student',
-            'mahasiswa.reguler' => 'student',
-        ] as $username => $roleName) {
+            'STF-0002' => ['admin', '22081986'],
+            '0023048301' => ['lecturer', '03051980'],
+            '0015108004' => ['lecturer', '17111983'],
+            'G1A026001' => ['student', '12032006'],
+            'G1A026014' => ['student', '27072006'],
+            'G1A026027' => ['student', '09092006'],
+        ] as $username => [$roleName, $initialPassword]) {
             $demoUser = User::query()->where('username', $username)->firstOrFail();
             $this->assertSame($roleName, $demoUser->role->name);
             $this->assertTrue($demoUser->must_change_password);
             $this->assertTrue($demoUser->is_active);
-            $this->assertTrue(Hash::check('InforumDemo123!', $demoUser->password));
+            $this->assertTrue(Hash::check($initialPassword, $demoUser->password));
         }
 
         $this->assertDatabaseHas('queue_requests', [

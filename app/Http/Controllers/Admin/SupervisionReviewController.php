@@ -25,9 +25,12 @@ class SupervisionReviewController extends Controller
         $latestReviews = DB::table('supervision_admin_reviews as review')
             ->joinSub($latestReviewIds, 'latest_review', 'latest_review.latest_id', '=', 'review.id')
             ->select('review.*');
+        $memberNamesSelection = DB::connection()->getDriverName() === 'sqlite'
+            ? "GROUP_CONCAT(student.name, ', ') as student_names"
+            : "GROUP_CONCAT(student.name ORDER BY student.name SEPARATOR ', ') as student_names";
         $projectMembers = DB::table('project_assignment_members as member')
             ->join('users as student', 'student.id', '=', 'member.student_id')
-            ->select('member.project_assignment_id', DB::raw("GROUP_CONCAT(student.name ORDER BY student.name SEPARATOR ', ') as student_names"))
+            ->select('member.project_assignment_id', DB::raw($memberNamesSelection))
             ->groupBy('member.project_assignment_id');
 
         $validations = DB::table('supervision_validations as validation')

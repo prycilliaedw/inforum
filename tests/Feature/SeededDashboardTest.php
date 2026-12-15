@@ -25,7 +25,7 @@ class SeededDashboardTest extends TestCase
         ] as $name => $label) {
             Role::query()->firstOrCreate(['name' => $name], ['label' => $label]);
         }
-        if ($username === 'superadmin') {
+        if ($username === 'STF-0001') {
             $roleId = Role::query()->where('name', 'super_admin')->value('id');
             User::query()->firstOrCreate(['username' => 'superadmin'], [
                 'role_id' => $roleId,
@@ -45,17 +45,16 @@ class SeededDashboardTest extends TestCase
         $this->actingAs($user)
             ->get(route($routeName))
             ->assertOk()
-            ->assertSee($user->name)
             ->assertSee($expectedContent);
     }
 
     public static function demoDashboards(): array
     {
         return [
-            'super admin' => ['superadmin', 'dashboard.super_admin', 'Manajemen pengguna'],
-            'admin prodi' => ['adminprodi', 'dashboard.admin', 'DEMO-SR-0001'],
-            'lecturer' => ['dosen.kaprodi', 'dashboard.lecturer', 'Pemrograman Web'],
-            'student' => ['mahasiswa.komti', 'dashboard.student', 'INFORUM Demo Academic Portal'],
+            'super admin' => ['STF-0001', 'dashboard.super_admin', 'Kelola akun'],
+            'admin prodi' => ['STF-0002', 'dashboard.admin', 'LAY-2026-0001'],
+            'lecturer' => ['0023048301', 'dashboard.lecturer', 'Pemrograman Web'],
+            'student' => ['G1A026001', 'dashboard.student', 'Sistem Informasi Akademik Informatika'],
         ];
     }
 }

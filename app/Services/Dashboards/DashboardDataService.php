@@ -153,8 +153,16 @@ class DashboardDataService
                 ->limit(6)
                 ->get(),
             'queueRequests' => $queueRequestsQuery
-                ->leftJoin('users as student', 'student.id', '=', 'request.student_id')
-                ->select('request.id', 'request.status', 'request.request_type', 'request.created_at', 'session.title as session_title', 'student.name as student_name')
+                ->select(
+                    'request.id',
+                    'request.status',
+                    'request.request_type',
+                    'request.created_at',
+                    'session.title as session_title',
+                    'student.name as student_name',
+                    'project.title as project_title',
+                    'allocation.queue_number'
+                )
                 ->orderByDesc('request.created_at')
                 ->limit(5)
                 ->get(),

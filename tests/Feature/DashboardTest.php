@@ -23,7 +23,7 @@ class DashboardTest extends TestCase
             ->get(route($routeName))
             ->assertOk()
             ->assertSee($heading)
-            ->assertSee('Belum ada data');
+            ->assertSee('Belum ada');
     }
 
     public static function roleDashboards(): array

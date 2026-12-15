@@ -31,8 +31,8 @@ class UserManagementTest extends TestCase
                 'email' => 'demo.student@example.test',
                 'role_id' => $role->id,
                 'is_active' => '1',
-                'password' => 'TemporaryPassword123!',
-                'password_confirmation' => 'TemporaryPassword123!',
+                'password' => '14012006',
+                'password_confirmation' => '14012006',
             ])
             ->assertRedirect();
 
@@ -40,7 +40,7 @@ class UserManagementTest extends TestCase
         $this->assertSame($role->id, $created->role_id);
         $this->assertTrue($created->is_active);
         $this->assertTrue($created->must_change_password);
-        $this->assertTrue(Hash::check('TemporaryPassword123!', $created->password));
+        $this->assertTrue(Hash::check('14012006', $created->password));
         $this->assertDatabaseHas('activity_logs', [
             'user_id' => $superAdmin->id,
             'module' => 'user_management',
@@ -62,8 +62,8 @@ class UserManagementTest extends TestCase
                 'email' => $existing->email,
                 'role_id' => $role->id,
                 'is_active' => '1',
-                'password' => 'TemporaryPassword123!',
-                'password_confirmation' => 'TemporaryPassword123!',
+                'password' => '14012006',
+                'password_confirmation' => '14012006',
             ])
             ->assertRedirect(route('admin.users.create'))
             ->assertSessionHasErrors(['username', 'email']);
@@ -93,14 +93,14 @@ class UserManagementTest extends TestCase
         $this->assertFalse($student->is_active);
 
         $this->patch(route('admin.users.password', $student), [
-            'password' => 'NewTemporaryPassword123!',
-            'password_confirmation' => 'NewTemporaryPassword123!',
+            'password' => '19022005',
+            'password_confirmation' => '19022005',
         ])->assertRedirect();
 
         $student->refresh();
         $this->assertTrue($student->must_change_password);
-        $this->assertTrue(Hash::check('NewTemporaryPassword123!', $student->password));
-        $this->assertNotSame('NewTemporaryPassword123!', $student->password);
+        $this->assertTrue(Hash::check('19022005', $student->password));
+        $this->assertNotSame('19022005', $student->password);
     }
 
     public function test_self_modification_and_deactivation_of_last_active_super_admin_are_blocked(): void

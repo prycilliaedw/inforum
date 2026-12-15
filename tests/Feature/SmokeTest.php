@@ -12,6 +12,6 @@ class SmokeTest extends TestCase
             ->assertOk()
             ->assertSee('Program Studi Informatika')
             ->assertSee('Masuk ke portal')
-            ->assertSee('Informasi program studi');
+            ->assertSee('Selamat datang di INFORUM');
     }
 }

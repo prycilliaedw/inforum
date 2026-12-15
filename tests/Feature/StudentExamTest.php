@@ -20,7 +20,7 @@ class StudentExamTest extends TestCase
             ->get(route('student.exams.index'))
             ->assertOk()
             ->assertSee('Projekt mahasiswa')
-            ->assertSee('Ajukan registrasi ujian');
+            ->assertSee('Daftarkan ujian proyek');
 
         $this->post(route('student.exams.registrations.store'), [
             'project_assignment_id' => $projectId,
